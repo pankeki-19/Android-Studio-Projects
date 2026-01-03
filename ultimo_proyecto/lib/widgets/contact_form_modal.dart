@@ -1,0 +1,63 @@
+import 'package:flutter/material.dart';
+
+class ContactFormModal extends StatelessWidget {
+  final _formKey = GlobalKey<FormState>();
+  final TextEditingController nameController = TextEditingController();
+  final TextEditingController emailController = TextEditingController();
+  final TextEditingController numberController = TextEditingController();
+  final TextEditingController phoneController = TextEditingController();
+  final TextEditingController dateController = TextEditingController();
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.all(16.0),
+      child: Form(
+        key: _formKey,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            TextFormField(
+              controller: nameController,
+              decoration: InputDecoration(labelText: 'Name'),
+            ),
+            TextFormField(
+              controller: emailController,
+              decoration: InputDecoration(labelText: 'Email'),
+            ),
+            TextFormField(
+              controller: numberController,
+              decoration: InputDecoration(labelText: 'Number'),
+            ),
+            TextFormField(
+              controller: phoneController,
+              decoration: InputDecoration(labelText: 'Phone'),
+            ),
+            TextFormField(
+              controller: dateController,
+              decoration: InputDecoration(labelText: 'Date'),
+            ),
+            SizedBox(height: 16),
+            ElevatedButton(
+              onPressed: () {
+                showDialog(
+                  context: context,
+                  builder: (context) {
+                    return AlertDialog(
+                      content: Text(
+                        'Contact Info:\n'
+                            'Name: ${nameController.text}\n'
+                            'Email: ${emailController.text}',
+                      ),
+                    );
+                  },
+                );
+              },
+              child: Text('Submit'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
